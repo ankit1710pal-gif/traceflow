@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@source "./page.tsx";
+body {
+  background: #09121c;
+  color: #e3eef8;
+  font: 15px/1.55 system-ui;
+  overflow-wrap: anywhere;
+}
+header {
+  border-bottom: 1px solid #23303f;
+  padding-bottom: 20px;
+  font-size: 21px;
+}
+b,
+em,
+header small {
+  color: #53e1c0;
+  font-style: normal;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: 34px;
+  margin: 26px 0;
+}
+h2 {
+  font-size: 26px;
+}
+h3 {
+  font-size: 22px;
+  margin-top: 12px;
+}
+article,
+input,
+aside,
+.edge {
+  background: #101e2d;
+  border: 1px solid #27384c;
+  border-radius: 14px;
+  padding: 20px;
+}
+input,
+.edge {
+  padding: 9px 12px;
+  border-radius: 8px;
+  accent-color: #53e1c0;
+}
+small,
+code {
+  font: 12px/1.7 monospace;
+  color: #a2b7cc;
+  display: block;
+}
+small {
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid #23303f;
+  cursor: pointer;
+}
+button:hover,
+button[aria-pressed="true"],
+aside {
+  background: #153337;
+  border-radius: 9px;
+}
+aside small {
+  color: #76dfc6;
+}
+.warn {
+  color: #ff947a;
+}
+.rail {
+  background: #213043;
+}
+.rail div,
+.rail {
+  height: 9px;
+  min-width: 2px;
+  border-radius: 6px;
+}

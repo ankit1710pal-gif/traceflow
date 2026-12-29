@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD to a local alphanumeric password}
+    volumes:
+      - history:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 3s
+      retries: 20
+  queue:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - buffer:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+  collector:
+    build:
+      context: .
+      target: collector
+    environment:
+      BIND_HOST: 0.0.0.0
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db/postgres?sslmode=disable
+      REDIS_ADDR: queue:6379
+    depends_on:
+      db:
+        condition: service_healthy
+      queue:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:3000:3000"
+  dashboard:
+    network_mode: service:collector
+    build:
+      context: .
+      target: dashboard
+    depends_on: [collector]
+volumes:
+  history:
+  buffer:

@@ -1,0 +1,27 @@
+name: Verify TraceFlow
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      POSTGRES_PASSWORD: ciEphemeralOnly
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - run: docker compose up --build -d
+      - run: |
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 2 http://localhost:3000/api/spans
+          docker compose exec -T collector /demo
+          for attempt in {1..20}; do
+            curl -fsS http://localhost:3000/api/spans | jq -e 'length == 144' && exit 0
+            sleep 1
+          done
+          exit 1
+      - if: always()
+        run: docker compose down -v

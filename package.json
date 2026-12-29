@@ -1,0 +1,23 @@
+{
+  "name": "traceflow",
+  "version": "1.0.0",
+  "description": "Local OpenTelemetry trace explorer",
+  "scripts": {
+    "build": "next build --webpack",
+    "start": "next start",
+    "dev": "next dev"
+  },
+  "author": "Ankit Pal",
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}
